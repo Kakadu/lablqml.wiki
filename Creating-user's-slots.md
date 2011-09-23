@@ -1,21 +1,40 @@
 To create user object with some slots you should compile [Qt's moc-like tool](https://github.com/Kakadu/lablqt/tree/master/moc) (aka mocml). 
-To start using it you should create input file  (for mocml) describing your slots and also write OCaml functions with slot bodies. Like this:
+For quick start using user slots you should do three steps
 
-    let boo x y =
-            Printf.printf "%d + %d = %d\n" x y (x+y);
-            flush stdout
+1. Create input file for mocml
 
-    let goo w = match w#parentWidget with 
-      | None -> assert false
-      | Some x -> x
+    Write only slots signatures here. (File format is not yet documented in wiki). You can write something like this.
+    
+        let foo: int -> int -> unit
+        let goo: qWidget -> qWidget
+2. Write slots bodies in UserSlots.ml.
+    Somethis like this:
+
+        let boo x y =
+          Printf.printf "%d + %d = %d\n" x y (x+y);
+          flush stdout
+        let goo w = match w#parentWidget with 
+          | None -> assert false
+          | Some x -> x
+
+3. Add to Makefile a target for creating stubs for this slots. For example that:
+
+        ./mocml input
+        moc UserSlots.h > moc_UserSlots.cpp
+        $(GCC) -c moc_UserSlots.cpp
+        $(GCC) -c UserSlots.cpp
+        $(OCAMLC) $(INCLUDES) -c UserSlots.ml
+        $(OCAMLC) $(INCLUDES) -c UserSlots_stubs.ml
+
+No you can create UserSlots object and create some connections to your slots.
+
+    let user_obj = UserSlots_stubs.create_UserSlots () 
+    let () = Stub_helpers.connect someobject someobject#some_signal user_obj user_obj#slot_boo
+***
+Below you can get more information how it works internally.
 ***
 Mocml receives input file as argument and generates class with slots according to its content.
-For example, for this input file 
-    
-    let foo: int -> int -> unit
-    let goo: qWidget -> qWidget
-
-it will create three files (UserSlots.cpp, UserSlots.h and UserSlots_stubs.ml) describing your object.
+It will create three files (`UserSlots.cpp`, `UserSlots.h` and `UserSlots_stubs.ml`) describing your object.
 ***
 The content of cpp file is simple.
 
@@ -94,3 +113,11 @@ This is OCaml class which stores your slots. You can connect it's slots when con
     external create_UserSlots': unit -> [`qobject] obj = "createUserSlots"
     let create_UserSlots () = create_UserSlots' () |> new userSlots
 This is simple stub functions for creating `UserSlots` object.
+***
+I want summarize information about source files in list below:
+
+* **input** is declarative description of slots and signals. It is created by programmer
+* **UserSlots.ml** contains slots declarations as like as OCaml values. Also created by programmer
+* **UserSlots.h** is header file for `UserSlots` object (generated from `input` using `mocml`)
+* **UserSlots.cpp** C++ source file with function for creating `UserSlots` object (generated from `input` using `mocml`)
+* **UserSlots_stubs.ml** source file which contains helper function for calling OCaml values declared in `UserSlots.ml` form C++ (generated from `input` using `mocml`)
