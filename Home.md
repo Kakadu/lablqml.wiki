@@ -2,6 +2,12 @@ Welcome to the lablqt wiki!
 
 [[Creating-user's-slots]]
 
+[[Type-safe-connection-from-signals-to-slots]]
+
+[[Generating-API-using-Qtjambi's-generator.]]
+
+[[Simplifing-XML-files-with-API]]
+
 ### FAQ
 1. Why generator depends on JaneStreet's core and core_extended?
 
