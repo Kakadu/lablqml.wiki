@@ -1,6 +1,8 @@
-This is description of how inheritance for C++ widgets should work in OCaml.
-Below we deal with protected method void ``QWidget::keyPressEvent(QKeyEvent*)``.
+This is description how inheritance for C++ widgets should work in OCaml.
+Below we deal with ``protected method void QWidget::keyPressEvent(QKeyEvent*)``.
+
 What we want from inheritance mechanism?
+
 1. If method is not overriden, everything will work as without inheritance.
 2. If method is overriden in OCaml, methods from C++ should know about it.
 
