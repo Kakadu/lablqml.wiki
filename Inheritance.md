@@ -50,3 +50,4 @@ The last step is to explain C++ to check if method is inherited in OCaml. If tru
 
 If method is overriden that new realisation will be executed else value ``stub_super_keyPressEvent`` will be executed and ``QWidget_twin::call_super_keyPressEvent`` after that.
 
+P.S. Applouses for gds who has generated many ideas about implementing inheritance this way.
