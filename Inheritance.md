@@ -2,6 +2,7 @@ This is description how inheritance for C++ widgets should work in OCaml.
 Below we deal with ``protected method void QWidget::keyPressEvent(QKeyEvent*)``.
 
 What we want from inheritance mechanism?
+
 1. If method is not overriden, everything will work as without inheritance.
 2. If method is overriden in OCaml, methods from C++ should know about it.
 
@@ -10,7 +11,7 @@ Take a look at simplified class QWidget:
     class QWidget {
     protected:
       virtual void keyPressEvent(QKeyEvent*);
-    }
+    };
 
 Let's create QWidget_twin class for overriding method ``keyPressEvent``.
 
@@ -18,7 +19,7 @@ Let's create QWidget_twin class for overriding method ``keyPressEvent``.
     public:
        virtual void keyPressEvent(QKeyEvent* ) { ... }
     };
-Also we will add method ``call_super_keyPressEvent``  for executing default realisation:
+Also we will add method ``call_super_keyPressEvent`` for executing default realisation:
 
     virtual void call_super_keyPressEvent(QKeyEvent * ev) {
       QWidget::keyPressEvent(ev);
@@ -31,7 +32,7 @@ Now we will define base class in OCaml:
       method handler = me
       method keyPressEvent e = stub_super_KeyPressEvent me e 
     end
-We use such body of keyPressEvent because default realisation in OCaml should execute default realisation in C++.
+We use such body of keyPressEvent because default implementation in OCaml should execute default implementation in C++.
 Now define another class
 
     class mywidget me = object
@@ -40,7 +41,7 @@ Now define another class
       method keyPressEvent e =  print_endline "inerited realisation"
     end
 
-The last step is to explain C++ to check if method is inherited in OCaml. If true than call OCaml realisation else execute default realisation.
+The last step is to explain C++ to check if method is inherited in OCaml. If true than call OCaml implementation else execute default implementation.
 
     class QWidget_twin : public QWidget {
     public:
@@ -49,6 +50,10 @@ The last step is to explain C++ to check if method is inherited in OCaml. If tru
       }
     };
 
-If method is overriden that new realisation will be executed else value ``stub_super_keyPressEvent`` will be executed and ``QWidget_twin::call_super_keyPressEvent`` after that.
+If method is overriden than new realisation will be executed else value ``stub_super_keyPressEvent`` will be executed and ``QWidget_twin::call_super_keyPressEvent`` after that.
 
 P.S. Applouses for gds who has generated many ideas about implementing inheritance this way.
+
+P.P.S. коммент от f[x]:
+вариант на память - камлевый qwidget это внутри рекорд с кложурками, с сишной стороны это отнаследованный класс. все методы переопределены так что они сначала смотрят в табличку кложурок и дёргают их если есть
+(от меня - прям как в qtHaskell)
