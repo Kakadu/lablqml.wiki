@@ -8,6 +8,8 @@ Welcome to the lablqt wiki!
 
 [[Simplifing-XML-files-with-API]]
 
+[[Inheritance]]
+
 ### FAQ
 1. Why generator depends on JaneStreet's core and core_extended?
 
