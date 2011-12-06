@@ -52,6 +52,10 @@ The last step is to explain C++ to check if method is inherited in OCaml. If tru
 
 If method is overriden than new realisation will be executed else value ``stub_super_keyPressEvent`` will be executed and ``QWidget_twin::call_super_keyPressEvent`` after that.
 
+
+## Aditional comments?
+How to inherit abstract class in C++ (for example QAbstractButton). I think that best way is to make QAbstractButton_twin class where all pure virtual methods will be implemented by calling associated OCaml methods. In Ocaml abstract methods should be marked as ``virtual``. No other changes needed, I think.
+
 P.S. Applouses for gds who has generated many ideas about implementing inheritance this way.
 
 P.P.S. коммент от f[x]:
