@@ -10,6 +10,8 @@ Welcome to the lablqt wiki!
 
 [[Inheritance]]
 
+Be sure to check the [[Inheritance-problem-with-mixed-C++-OCaml-object-model]].
+
 ### FAQ
 1. Why generator depends on JaneStreet's core and core_extended?
 
