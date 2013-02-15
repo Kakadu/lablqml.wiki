@@ -1,19 +1,16 @@
-[Official manual](https://qt.gitorious.org/qt-jambi/pages/BuildingFromGit#Building+Qt+Jambi+on+Linux)
-
-Clone qtjambi's repository from `git://gitorious.org/qt-jambi/qtjambi-community.git`. Install some version from qt sources from [here](http://qt.nokia.com/downloads/) or here [here](ftp://ftp.qt.nokia.com/qt/source/) (you will need `qt-everywhere-opensource-src*` files). That compile it.
+Clone qtjambi's repository from `git://gitorious.org/qt-jambi/qtjambi-community.git`. Install some version from qt sources and compile it.
 
 In directory `qtjambi-community` execute `ant generator`. If no errors that generator will be compiled.
 
-I think that you will find generator executable in qtjambi-community/generator. Execute with these parameters.
+I think you will find generator executable in `qtjambi-community/generator`. Execute with these parameters.
 
     ./generator \
-        --phonon-include=$QTDIR/include/phonon \
-        --qt-include-directory=$QTDIR//include \
-        --qt-lib-directory=$QTDIR/lib \
+        --qt-include-directory=$QT5/include \
+        --qt-lib-directory=$QT5/lib \
         --input-directory=. \
         --output-directory=../build/generator/out \
         ./targets/qtjambi_masterinclude.h \
         ./targets/build_all.xml \
-        --ast-to-xml > location_of_xml_file_for_lablqt.xml
+        --ast-to-xml > ../../ocaml/lablqt/qt5-gui.xml
 
-Also you can skip some Qt headers and don't generate API for them. Use files like `targets/build_all.xml` and `targets/qtjambi_masterinclude.h`.
+You are free to hack files `./targets/qtjambi_masterinclude.h` and `./targets/build_all.xml` to reduce number of classes to generate.
