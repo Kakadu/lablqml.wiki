@@ -67,5 +67,7 @@ Don't forget to expose created object to QtQuick!
 ````
   set_context_property ~ctx:(get_view_exn ~name:"rootContext") ~name:"controller" controller#handler
 ````
+Code of this example you can find there: https://github.com/Kakadu/lablqt/tree/qml-dev/qml/halloworld .
+
 
 TODO: add screenshot.
