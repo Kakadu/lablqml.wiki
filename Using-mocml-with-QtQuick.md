@@ -9,7 +9,7 @@ Let's put this to `Root.qml`:
 ````
 import QtQuick 2.0
 Rectangle {
-    color: "#FFFFDF" // we declare recatangle with custom background color
+    color: "#FFFFDF" // we declare rectangle with custom background color
     width: 800; 
     height: 600;     // with custom size
     Text {
@@ -67,3 +67,5 @@ Don't forget to expose created object to QtQuick!
 ````
   set_context_property ~ctx:(get_view_exn ~name:"rootContext") ~name:"controller" controller#handler
 ````
+
+TODO: add screenshot.
