@@ -69,5 +69,36 @@ Don't forget to expose created object to QtQuick!
 ````
 Code of this example you can find there: https://github.com/Kakadu/lablqt/tree/qml-dev/qml/halloworld .
 
+**TODO: add screenshot.**
 
-TODO: add screenshot.
+####Initialization order
+In hallo world application we make startup from C++ side. Typical main.cpp file is 
+````
+int main(int argc, char ** argv) {
+    caml_main(argv);                  // default initialization of OCaml runtime
+    QGuiApplication app(argc, argv);  // 
+    QQuickView view;                  // creating out view
+    view.setResizeMode(QQuickView::SizeRootObjectToView);
+
+    QQmlContext *ctxt = view.rootContext();   // get object which represents context: objects exposed to QtQuick engine
+    registerContext(QString("rootContext"), ctxt); // share QQmlContext* object with OCaml runtime
+    doCaml();                                      // User initialization code
+    view.setSource(QUrl::fromLocalFile(QString("Root.qml"))); // open .qml file in current context
+    view.show();  // show widget
+
+    return app.exec();
+}
+````
+Function`doCaml` should look like this. It just calls OCaml stub, no any interesting.
+````
+void doCaml() {
+  CAMLparam0();
+  static value *closure = nullptr;
+  if (closure == nullptr) {
+    closure = caml_named_value("doCaml");
+  }
+  Q_ASSERT(closure!=nullptr);
+  caml_callback(*closure, Val_unit); // should be a unit
+  CAMLreturn0;
+}
+````
