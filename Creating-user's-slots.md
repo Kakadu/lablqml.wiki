@@ -1,3 +1,5 @@
+**This page is from the ancient times when I was createing bindings to the Qt Widgets. In the most new version of lablqt when we deal with QML this text is irrelevant**
+
 To create user object with some slots you should compile [Qt's moc-like tool](https://github.com/Kakadu/lablqt/tree/master/moc) (aka mocml). 
 For quick start using user slots you should do three steps
 
