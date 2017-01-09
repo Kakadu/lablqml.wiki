@@ -1,3 +1,5 @@
+This is an old idea about how to implement SIGNAL/SLOT connection. It is not in master and when we stickwith QML it is not so useful (read OUTDATED).
+
 Now in OCaml there is no way to write some function `'a->'b->'a` where 'a is subtype of 'b.
 That's why my type-safe connection is almost type-safe.
 
